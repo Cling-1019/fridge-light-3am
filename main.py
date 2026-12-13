@@ -6,11 +6,16 @@ LINE = "3 a.m., again: that's your sister's tiramisu, 'just straightening the sh
 
 assert 1 <= len(LINE) <= 160 and "\n" not in LINE
 
-def main():
+def fridge_light_testifies():
+    # The light saw everything; this is its sworn statement.
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
-    print(LINE, len(LINE))
+    testimony_path = "/output/entry.txt"
+    with open(testimony_path, "w", encoding="utf-8") as testimony:
+        testimony.write(LINE)
+    print(f"fridge light testimony recorded ({len(LINE)} chars)")
+
+def main():
+    fridge_light_testifies()
 
 if __name__ == "__main__":
     main()
